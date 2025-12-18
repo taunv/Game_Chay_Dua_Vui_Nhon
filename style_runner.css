@@ -1,0 +1,43 @@
+:root {
+    --bg-blue: #a3e9ff;
+    --pixel-dark: #1e293b;
+    --pixel-yellow: #facc15;
+    --pixel-white: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', Courier, monospace; }
+
+body { background: #000; height: 100dvh; display: flex; justify-content: center; overflow: hidden; touch-action: none; }
+
+.game-container { width: 100%; max-width: 500px; height: 100%; display: flex; flex-direction: column; background: var(--bg-blue); border: 6px solid #334155; position: relative; }
+
+/* Header theo phong cách Pixel */
+.header { background: #334155; height: 80px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; border-bottom: 4px solid var(--pixel-yellow); color: white; }
+
+.info-group { text-align: center; }
+.label { font-size: 10px; font-weight: bold; margin-bottom: 4px; }
+.value-box { background: #fff; color: #000; padding: 4px 10px; border-radius: 20px; font-weight: 900; font-size: 12px; border: 2px solid #000; }
+
+.vick-logo { width: 45px; height: 45px; border-radius: 8px; border: 2px solid white; box-shadow: 0 0 0 2px #000; }
+
+#game-area { position: relative; flex: 1; overflow: hidden; }
+canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+
+/* Nút bấm điều khiển */
+.pixel-controls { position: absolute; bottom: 30px; right: 20px; display: flex; flex-direction: column; gap: 15px; z-index: 100; }
+.px-btn { width: 65px; height: 65px; background: #334155; border: 4px solid #fff; border-radius: 12px; color: white; font-size: 24px; cursor: pointer; box-shadow: 4px 4px 0 #000; }
+.px-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; background: var(--pixel-yellow); color: #000; }
+
+/* Modal Pixel Style */
+.overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 200; }
+.hidden { display: none !important; }
+
+.pixel-modal { background: #f1f5f9; width: 85%; padding: 20px; border: 4px solid #000; border-radius: 15px; text-align: center; position: relative; }
+.modal-header { background: #000; color: #fff; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); padding: 4px 20px; font-size: 10px; font-weight: bold; border-radius: 5px; }
+.pixel-modal h2 { margin: 15px 0; font-weight: 900; font-size: 22px; }
+
+.px-start-btn { background: var(--pixel-yellow); color: #000; border: 3px solid #000; padding: 10px 30px; font-weight: 900; border-radius: 8px; cursor: pointer; margin-top: 15px; box-shadow: 4px 4px 0 #000; }
+.px-start-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+.final-score { font-size: 50px; font-weight: 900; margin: 10px 0; }
+.text-red { color: #ef4444; }

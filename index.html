@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chạy Đua Vui Nhộn - Fun Run</title>
+    <link rel="stylesheet" href="style_runner.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="info-group">
+                <div class="label">SCORE:</div>
+                <div class="value-box" id="score-val">SCORE 0</div>
+            </div>
+            
+            <div class="logo-wrap">
+                <img src="Vick.ico" alt="Vick" class="vick-logo">
+            </div>
+
+            <div class="info-group">
+                <div class="label">MÉT:</div>
+                <div class="value-box" id="status-val">BÌNH THƯỜNG</div>
+            </div>
+        </div>
+
+        <div id="game-area">
+            <canvas id="runnerCanvas"></canvas>
+            
+            <div class="pixel-controls">
+                <button class="px-btn" id="btnJump">▲</button>
+                <button class="px-btn" id="btnDuck">▼</button>
+            </div>
+
+            <div id="start-screen" class="overlay">
+                <div class="pixel-modal">
+                    <div class="modal-header">INDEX-HTML</div>
+                    <h2>CHẠY ĐUA VUI NHỘN</h2>
+                    <p>Né các vật cản ngẫu nhiên!</p>
+                    <button class="px-start-btn" onclick="startGame()">BẮT ĐẦU</button>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="overlay hidden">
+                <div class="pixel-modal">
+                    <div class="modal-header">GAME-OVER-SCREEN</div>
+                    <h2 class="text-red">HẾT GIỜ!</h2>
+                    <p>Quãng đường:</p>
+                    <div class="final-score" id="final-score">0</div>
+                    <p id="death-reason" class="death-msg"></p>
+                    <button class="px-start-btn" onclick="startGame()">CHẠY LẠI</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="snd-jump" src=coin.mp"></audio>
+    <audio id="snd-hit" src=hit.mp3></audio>
+    <audio id="snd-item" src=bell-tick-tock-timer.mp3></audio>
+
+    <script src="script_runner.js"></script>
+</body>
+</html>
